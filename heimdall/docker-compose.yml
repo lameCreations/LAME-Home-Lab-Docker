@@ -1,0 +1,14 @@
+services:
+  heimdall:
+    image: lscr.io/linuxserver/heimdall:latest
+    container_name: heimdall
+    environment:
+      - PUID=1000 # Change if needed
+      - PGID=1000 # Change if needed
+      - TZ=America/New_York # Change to your timezone
+    volumes:
+      - /path/to/your/config:/config # IMPORTANT: Update this path
+    ports:
+      - 80:80
+      - 443:443
+    restart: unless-stopped
